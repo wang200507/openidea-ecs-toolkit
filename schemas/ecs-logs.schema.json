@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "host": {
+      "type": "string",
+      "description": "主机名，即 .ecstoolkit.json 中 hosts[].name。"
+    },
+    "path": {
+      "type": "string",
+      "description": "远程日志文件路径；省略时使用该主机 logPaths 的第一个。"
+    },
+    "lines": {
+      "type": "number",
+      "description": "返回末尾行数（1–2000，默认 100）。"
+    }
+  },
+  "required": ["host"],
+  "additionalProperties": false
+}

@@ -1,0 +1,137 @@
+id = "wang200507.ecs-toolkit"
+name = "ECS Toolkit"
+version = "0.1.0"
+description = "Alibaba Cloud ECS deployment toolkit for OpenIDEA: manage SSH hosts via a project config file, open interactive SSH terminals, tail remote logs, deploy artifacts through scp with pre/post commands, run remote commands, and expose read-only MCP tools for AI agents."
+authors = ["wang200507 <wang200507@126.com>"]
+homepage = "https://github.com/wang200507/openidea-ecs-toolkit"
+license = "MIT"
+change-notes = "0.1.0 — 首个版本：主机树、SSH 交互终端、远程日志 tail、scp 一键部署、远程命令执行与 MCP 工具。"
+categories = ["tools", "ai"]
+icon = "icon.svg"
+engines.openidea = "^1.21"
+wasm = "dist/plugin.wasm"
+activation = ["on-view:hosts"]
+
+[capabilities]
+required = ["process:ssh", "process:scp", "project.read", "storage"]
+optional = ["project.write"]
+
+[capabilities.reasons]
+"process:ssh" = "SSH 是插件与 ECS 通信的唯一通道：交互终端、tail 日志、远程命令与部署前后的服务重启命令都通过本机 ssh 客户端完成；插件不内置网络驱动、不接触密码，认证留在用户自己的 ssh 配置/私钥里。"
+"process:scp" = "部署时把构建产物上传到 ECS，使用本机 scp 客户端。"
+"project.read" = "读取项目根目录下的 .ecstoolkit.json（主机/部署/日志配置）。"
+"storage" = "记住最近一次使用的主机，减少重复选择。"
+"project.write" = "「Init Config」命令在项目根生成 .ecstoolkit.json 配置模板，仅在该命令被显式触发时写入。"
+
+# ---- 命令 ----
+[[contributes.commands]]
+id = "refresh"
+title = "ECS Toolkit: Refresh Hosts"
+category = "ECS Toolkit"
+
+[[contributes.commands]]
+id = "init-config"
+title = "ECS Toolkit: Init Config File"
+category = "ECS Toolkit"
+
+[[contributes.commands]]
+id = "add-host"
+title = "ECS Toolkit: Add Host"
+category = "ECS Toolkit"
+
+[[contributes.commands]]
+id = "edit-config"
+title = "ECS Toolkit: Edit Config File"
+category = "ECS Toolkit"
+
+[[contributes.commands]]
+id = "open-ssh"
+title = "ECS Toolkit: Open SSH Terminal"
+category = "ECS Toolkit"
+
+[[contributes.commands]]
+id = "tail-logs"
+title = "ECS Toolkit: Tail Remote Logs"
+category = "ECS Toolkit"
+
+[[contributes.commands]]
+id = "deploy"
+title = "ECS Toolkit: Deploy Artifact"
+category = "ECS Toolkit"
+
+[[contributes.commands]]
+id = "exec"
+title = "ECS Toolkit: Exec Remote Command"
+category = "ECS Toolkit"
+
+[[contributes.commands]]
+id = "preferences"
+title = "ECS Toolkit: Preferences"
+category = "ECS Toolkit"
+
+[[contributes.commands]]
+id = "user-guide"
+title = "ECS Toolkit: User Guide"
+category = "ECS Toolkit"
+
+[[contributes.commands]]
+id = "about"
+title = "ECS Toolkit: About"
+category = "ECS Toolkit"
+
+# ---- ECS 工具窗口 ----
+[[contributes.views]]
+id = "hosts"
+title = "ECS"
+icon = "icon.svg"
+location = "right"
+
+# ---- 编辑器右键：对齐 Cloud Toolkit 的 Deploy to Host 入口 ----
+[[contributes.menus]]
+menu = "editor.context"
+command = "deploy"
+
+# ---- 本插件树节点右键菜单 ----
+[[contributes.menus]]
+menu = "viewItem.context"
+view = "hosts"
+command = "open-ssh"
+when = "viewItemKind == host"
+
+[[contributes.menus]]
+menu = "viewItem.context"
+view = "hosts"
+command = "tail-logs"
+when = "viewItemKind == log"
+
+[[contributes.menus]]
+menu = "viewItem.context"
+view = "hosts"
+command = "deploy"
+when = "viewItemKind == deploy"
+
+# ---- MCP 工具（挂到 IDE 内置 MCP Server）----
+[[contributes.mcpTools]]
+name = "ecs_list_hosts"
+description = "List SSH hosts configured in the project's .ecstoolkit.json."
+inputSchema = "schemas/ecs-list-hosts.schema.json"
+readOnly = true
+destructive = false
+
+[[contributes.mcpTools]]
+name = "ecs_exec"
+description = "Run a command on a configured ECS host through ssh (non-interactive, key-based auth required)."
+inputSchema = "schemas/ecs-exec.schema.json"
+readOnly = false
+destructive = false
+
+[[contributes.mcpTools]]
+name = "ecs_logs"
+description = "Fetch the last N lines of a remote log file (one-shot tail, not streaming)."
+inputSchema = "schemas/ecs-logs.schema.json"
+readOnly = true
+destructive = false
+
+# ---- 设置 ----
+[[contributes.settings]]
+schema = "settings/ecs.schema.json"

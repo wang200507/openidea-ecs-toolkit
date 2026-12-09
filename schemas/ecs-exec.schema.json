@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "host": {
+      "type": "string",
+      "description": "主机名，即 .ecstoolkit.json 中 hosts[].name。"
+    },
+    "command": {
+      "type": "string",
+      "description": "要在远程主机上执行的命令，例如 'systemctl status app' 或 'df -h'。"
+    }
+  },
+  "required": ["host", "command"],
+  "additionalProperties": false
+}

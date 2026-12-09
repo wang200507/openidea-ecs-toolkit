@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ECS Toolkit",
+  "type": "object",
+  "properties": {
+    "tail.lines": {
+      "type": "integer",
+      "default": 200,
+      "minimum": 10,
+      "maximum": 2000,
+      "description": "tail -n 的起始行数，日志页从此处开始持续跟随输出。"
+    },
+    "deploy.confirm": {
+      "type": "boolean",
+      "default": true,
+      "description": "一键部署前弹出确认对话框（上传目标 + 重启命令）。"
+    }
+  }
+}
