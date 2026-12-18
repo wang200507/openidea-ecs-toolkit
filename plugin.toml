@@ -1,11 +1,65 @@
 id = "wang200507.ecs-toolkit"
 name = "ECS Toolkit"
-version = "0.1.0"
-description = "Alibaba Cloud ECS deployment toolkit for OpenIDEA: manage SSH hosts via a project config file, open interactive SSH terminals, tail remote logs, deploy artifacts through scp with pre/post commands, run remote commands, and expose read-only MCP tools for AI agents."
+version = "0.1.1"
+description = """
+发版就是「传包 → 重启 → 看日志」三步，来回切终端和文件传输工具最耗时间。ECS Toolkit 把这套循环搬进 OpenIDEA：主机树在侧边栏，点一下传包，点一下看日志。
+
+【主机与配置】
+· 项目根 `.ecstoolkit.json` 声明主机、部署产物与日志路径；命令面板 Init Config File 生成模板
+· 也可用「添加主机」表单逐项填写（显示名 → 地址 → 端口 → 用户 → 私钥），不必手写 JSON；「编辑配置」在编辑器打开配置文件
+· 侧栏主机树：点主机名开 SSH 终端，点日志路径开始 tail，点部署节点一键发包
+
+【部署与运维】
+· 一键部署：preCommand → scp 上传 → postCommand（停服务 → 传包 → 重启），输出进 Output，成功发通知
+· 编辑器右键也能直接部署（对标 Cloud Toolkit 的 Deploy to Host）
+· 每台主机保留最近 3 次部署记录（时间 / 成败 / 原因），树中「部署历史」即可查看
+· 一次性远程命令：`df -h`、`systemctl status` 这类不用开终端
+
+【给 AI Agent 用】
+· MCP 工具 `ecs_list_hosts` / `ecs_logs` 让 Agent 查看主机与日志；`ecs_exec` 可执行远程命令，走 IDE 的审批流程
+
+【安全边界】
+· 远程调用全部走系统自带 OpenSSH（ssh / scp），插件不内置网络驱动、不保存密码或私钥
+· 非交互调用强制 BatchMode：私钥不可用时立即失败，不会挂起等密码；密码登录只在交互终端可行
+· 权限按需申请：ssh / scp / 读项目配置 / 记忆最近主机；写权限仅「初始化配置」生成模板时使用
+
+上手：项目根运行 ECS Toolkit: Init Config File，填好主机与部署信息后点主机树「刷新」。部署与远程命令需要私钥认证（identityFile 或 ssh-agent）。
+
+English — Shipping a release is the same three steps every time: upload, restart, read logs. Switching between terminals and file-transfer tools is the slow part. ECS Toolkit moves that loop into OpenIDEA: hosts in the sidebar, one click to upload, one click to tail logs.
+
+[Hosts and configuration]
+· Declare hosts, deploy artifacts and log paths in `.ecstoolkit.json` at the project root; run "Init Config File" from the command palette to generate a template
+· Or fill in the "Add Host" form step by step (display name → address → port → user → key) — no hand-written JSON; "Edit Config" opens the file in the editor
+· The sidebar host tree is the control panel: click a host to open an SSH terminal, a log path to tail, a deploy node to upload
+
+[Deploy and operate]
+· One-click deploy: preCommand → scp upload → postCommand (stop service → upload → restart), output in the Output panel with a success notification
+· Also deploy from the editor context menu (like Cloud Toolkit's Deploy to Host)
+· The last three deploys per host are kept (time / outcome / reason) and shown in the tree under "Deploy history"
+· One-off remote commands such as `df -h` or `systemctl status` without opening a terminal
+
+[For AI agents]
+· MCP tools `ecs_list_hosts` and `ecs_logs` let the agent inspect hosts and fetch logs; `ecs_exec` runs remote commands through the IDE approval flow
+
+[Safety boundaries]
+· All remote calls go through the system OpenSSH (ssh / scp); the plugin ships no network driver and stores no passwords or keys
+· Non-interactive calls force BatchMode: a missing key fails immediately instead of hanging on a password prompt; password login works only in the interactive terminal
+· Capabilities are scoped: ssh / scp / read project config / remember last host; write access is used only by Init Config to create the template
+
+Getting started: run "ECS Toolkit: Init Config File" at the project root, fill in hosts and deploy settings, then click "Refresh" in the host tree. Deploy and remote commands require key authentication (identityFile or ssh-agent).
+"""
 authors = ["wang200507 <wang200507@126.com>"]
 homepage = "https://github.com/wang200507/openidea-ecs-toolkit"
 license = "MIT"
-change-notes = "0.1.0 — 首个版本：主机树、SSH 交互终端、远程日志 tail、scp 一键部署、远程命令执行与 MCP 工具。"
+change-notes = """0.1.1 — the marketplace overview is now a bilingual long-form page: what the toolkit does, how to use it, and where the boundaries are.
+
+- Overview covers hosts and configuration, deploy and operations, AI agent tools and safety boundaries, plus getting-started notes, followed by the English version
+- No functional changes in this release
+
+中文：0.1.1 — 插件详情页改为中英双语长文，讲清功能、用法与边界。
+
+- 概览分主机与配置 / 部署与运维 / 给 AI Agent 用 / 安全边界，附上手指引，先中文后英文
+- 本版本无功能改动"""
 categories = ["tools", "ai"]
 icon = "icon.svg"
 engines.openidea = "^1.21"

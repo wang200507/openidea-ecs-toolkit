@@ -3,7 +3,7 @@
 阿里云 ECS 部署与运维工具包。对标 JetBrains 生态的 Cloud Toolkit / Alibaba Cloud Toolkit，把「传包 → 重启 → 看日志」的日常循环搬进 OpenIDEA。
 
 - 插件 ID：`wang200507.ecs-toolkit`
-- 版本：0.1.0（SDK `openidea-plugin v0.1.58` / plugin API 1.21，随 OpenIDEA 0.1.58 发布）
+- 版本：0.1.1（SDK `openidea-plugin v0.1.58` / plugin API 1.21，随 OpenIDEA 0.1.58 发布）
 - License：MIT
 
 ## 功能

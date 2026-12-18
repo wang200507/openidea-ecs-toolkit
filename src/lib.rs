@@ -380,7 +380,10 @@ impl EcsPlugin {
         host::notify(
             NotificationLevel::Info,
             "ECS Toolkit",
-            "ECS Toolkit v0.1.0 — 阿里云 ECS 部署与运维工具包\nSSH 终端 · 日志 tail · 一键部署 · 部署历史 · MCP 工具\n\n所有远程操作走本机 OpenSSH，插件不保存任何凭据。",
+            &format!(
+                "ECS Toolkit v{} — 阿里云 ECS 部署与运维工具包\nSSH 终端 · 日志 tail · 一键部署 · 部署历史 · MCP 工具\n\n所有远程操作走本机 OpenSSH，插件不保存任何凭据。",
+                env!("CARGO_PKG_VERSION")
+            ),
         );
         Ok(())
     }

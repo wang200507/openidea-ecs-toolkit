@@ -1,6 +1,6 @@
 [package]
 name = "openidea-ecs-toolkit"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "Alibaba Cloud ECS deployment toolkit for OpenIDEA"
 license = "MIT"
